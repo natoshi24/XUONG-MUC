@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xưởng Mực — Studio Thiết kế Đồ họa & Thương hiệu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E4E1D5;
+    --paper-2:#DAD6C8;
+    --card:#EFECE2;
+    --ink:#181A1C;
+    --ink-soft:#4B4B45;
+    --line:#B3AD9C;
+    --red:#DD402A;
+    --blue:#2C4A78;
+    --yellow:#E2A93A;
+    --white:#F7F5EE;
+    --radius:2px;
+    --display: 'Archivo Black', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--red); color:var(--white);}
+  :focus-visible{outline:3px solid var(--blue); outline-offset:3px;}
+
+  /* crop marks — signature motif */
+  .crop{position:relative;}
+  .crop::before,.crop::after,.crop .cm-tl,.cm-tr,.cm-bl,.cm-br{content:'';}
+  .crop-mark{position:absolute; width:14px; height:14px; pointer-events:none;}
+  .crop-mark::before,.crop-mark::after{content:''; position:absolute; background:var(--ink);}
+  .crop-mark::before{width:100%; height:1px; top:50%; left:0;}
+  .crop-mark::after{width:1px; height:100%; left:50%; top:0;}
+  .cm-tl{top:-7px; left:-7px;}
+  .cm-tr{top:-7px; right:-7px;}
+  .cm-bl{bottom:-7px; left:-7px;}
+  .cm-br{bottom:-7px; right:-7px;}
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink-soft); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%; background:var(--red); flex:none;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(228,225,213,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; height:74px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); font-size:17px; letter-spacing:.01em;}
+  .logo-mark{width:26px; height:26px; flex:none;}
+  .nav-links{display:flex; gap:32px; font-family:var(--mono); font-size:13px; letter-spacing:.04em;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--red); transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:var(--mono); font-size:12px; letter-spacing:.05em; text-transform:uppercase;
+    border:1.5px solid var(--ink); padding:9px 16px; transition:background .2s, color .2s;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--paper);}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .burger span{width:22px; height:2px; background:var(--ink);}
+
+  /* ===== HERO ===== */
+  .hero{padding:96px 0 64px; position:relative;}
+  .hero-inner{
+    border:1.5px solid var(--ink); background:var(--card); padding:56px 48px; position:relative;
+  }
+  .hero-inner .crop-mark{}
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(38px, 6vw, 76px);
+    line-height:1.02;
+    letter-spacing:-.01em;
+    max-width:15ch;
+  }
+  .hero h1 .accent{color:var(--red);}
+  .hero-sub{
+    margin-top:26px; max-width:52ch; font-size:17px; color:var(--ink-soft);
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13px; letter-spacing:.04em; text-transform:uppercase;
+    padding:15px 26px; border:1.5px solid var(--ink); cursor:pointer; background:none; color:var(--ink);
+    transition:background .2s ease, color .2s ease, transform .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--red); border-color:var(--red); transform:translateY(-2px);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px);}
+
+  /* swatch strip — signature, reused as filter */
+  .swatch-strip{display:flex; flex-wrap:wrap; gap:0; margin-top:48px; border-top:1px solid var(--line);}
+  .swatch{
+    flex:1 1 120px; padding:14px 14px 12px; border-right:1px solid var(--line); cursor:default;
+  }
+  .swatch:last-child{border-right:none;}
+  .swatch .chip{width:100%; height:34px; margin-bottom:8px;}
+  .swatch .code{font-family:var(--mono); font-size:10.5px; color:var(--ink-soft); letter-spacing:.03em;}
+  .swatch .name{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.02em;}
+
+  /* filter buttons (functional swatch reuse) */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 40px;}
+  .filter-btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:.03em; padding:9px 14px;
+    border:1px solid var(--line); background:var(--card); cursor:pointer; display:flex; align-items:center; gap:8px;
+    transition:border-color .2s, background .2s;
+  }
+  .filter-btn .sw{width:10px; height:10px; border-radius:50%; flex:none;}
+  .filter-btn:hover{border-color:var(--ink);}
+  .filter-btn.active{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+
+  /* ===== SECTION HEADS ===== */
+  section{padding:88px 0;}
+  .sec-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:44px; flex-wrap:wrap;}
+  .sec-head h2{font-family:var(--display); font-size:clamp(28px,3.6vw,44px); letter-spacing:-.01em;}
+  .sec-head p{max-width:38ch; color:var(--ink-soft); font-size:14.5px;}
+
+  /* ===== WORK GRID ===== */
+  .work-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+  .ticket{
+    background:var(--card); border:1.5px solid var(--ink); position:relative; overflow:hidden;
+    transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease;
+  }
+  .ticket:hover{transform:translateY(-6px); box-shadow:8px 8px 0 var(--ink);}
+  .ticket-mark{
+    aspect-ratio:4/3; display:flex; align-items:center; justify-content:center;
+    border-bottom:1.5px dashed var(--line); position:relative;
+  }
+  .ticket-mark svg{width:56%; height:56%;}
+  .ticket-body{padding:20px 20px 22px;}
+  .ticket-tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--white); background:var(--ink); display:inline-block; padding:4px 8px; margin-bottom:12px;
+  }
+  .ticket h3{font-family:var(--display); font-size:19px; margin-bottom:6px;}
+  .ticket .desc{font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;}
+  .ticket .spec{
+    font-family:var(--mono); font-size:11px; color:var(--ink-soft); display:flex; justify-content:space-between;
+    border-top:1px solid var(--line); padding-top:10px; letter-spacing:.02em;
+  }
+
+  /* ===== SERVICES ===== */
+  .services{border-top:1.5px solid var(--ink);}
+  .service-row{
+    display:grid; grid-template-columns:64px 1.3fr 1.6fr auto; align-items:center; gap:24px;
+    padding:28px 0; border-bottom:1.5px solid var(--ink);
+  }
+  .service-num{font-family:var(--mono); font-size:13px; color:var(--ink-soft);}
+  .service-name{font-family:var(--display); font-size:22px;}
+  .service-desc{font-size:14px; color:var(--ink-soft); max-width:46ch;}
+  .service-price{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); display:block; margin-top:6px;}
+  .service-row .btn{white-space:nowrap;}
+
+  /* ===== CONTACT ===== */
+  .contact-wrap{
+    display:grid; grid-template-columns:.85fr 1.15fr; border:1.5px solid var(--ink); background:var(--card);
+  }
+  .contact-info{
+    padding:44px 36px; border-right:1.5px dashed var(--line); position:relative;
+    background:
+      repeating-linear-gradient(135deg, transparent, transparent 26px, rgba(0,0,0,.025) 26px, rgba(0,0,0,.025) 27px);
+  }
+  .contact-info h2{font-family:var(--display); font-size:28px; margin-bottom:16px;}
+  .contact-info p{color:var(--ink-soft); font-size:14px; margin-bottom:26px; max-width:34ch;}
+  .info-line{font-family:var(--mono); font-size:13px; margin-bottom:10px; display:flex; gap:10px;}
+  .info-line span:first-child{color:var(--ink-soft); width:74px; flex:none;}
+  .socials{display:flex; gap:14px; margin-top:30px;}
+  .socials a{font-family:var(--mono); font-size:12px; border-bottom:1px solid var(--ink); padding-bottom:2px;}
+
+  form{padding:44px 40px;}
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); margin-bottom:8px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%; border:none; border-bottom:1.5px solid var(--ink); background:transparent;
+    padding:10px 2px; font-family:var(--body); font-size:15px; color:var(--ink);
+  }
+  .field select{cursor:pointer; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23181A1C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 4px center;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none; border-bottom-color:var(--red);}
+  .field textarea{resize:vertical; min-height:90px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .submit-row{display:flex; align-items:center; gap:18px; margin-top:8px;}
+  .form-note{font-family:var(--mono); font-size:11px; color:var(--ink-soft);}
+  .confirm{
+    display:none; font-family:var(--mono); font-size:13px; border:1.5px dashed var(--ink); padding:16px 18px;
+    margin-top:20px; background:var(--paper);
+  }
+  .confirm.show{display:block;}
+
+  /* ===== FOOTER ===== */
+  footer{border-top:1.5px solid var(--ink); padding:36px 0; position:relative;}
+  .foot-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  .foot-row .logo{font-size:14px;}
+  .foot-links{display:flex; gap:22px; font-family:var(--mono); font-size:12px; color:var(--ink-soft);}
+
+  @media (max-width:900px){
+    .work-grid{grid-template-columns:repeat(2,1fr);}
+    .service-row{grid-template-columns:40px 1fr; row-gap:10px;}
+    .service-row .service-desc, .service-row .btn{grid-column:2;}
+    .contact-wrap{grid-template-columns:1fr;}
+    .contact-info{border-right:none; border-bottom:1.5px dashed var(--line);}
+  }
+  @media (max-width:640px){
+    .nav-links, .nav-cta{display:none;}
+    .burger{display:flex;}
+    .hero-inner{padding:34px 22px;}
+    .work-grid{grid-template-columns:1fr;}
+    .swatch-strip{display:none;}
+    .row2{grid-template-columns:1fr;}
+    form, .contact-info{padding:32px 22px;}
+  }
+  /* ===== CONFIG BANNER ===== */
+  .config-banner{
+    background:var(--red); color:var(--white); font-family:var(--mono); font-size:12.5px;
+    text-align:center; padding:10px 16px; letter-spacing:.02em; display:none;
+  }
+  .config-banner.show{display:block;}
+  .config-banner code{background:rgba(0,0,0,.2); padding:1px 5px;}
+
+  /* ===== AUTH / ADD-PRODUCT UI ===== */
+  .auth-area{display:flex; align-items:center; gap:12px;}
+  .user-chip{
+    font-family:var(--mono); font-size:12px; display:flex; align-items:center; gap:8px;
+    border:1px solid var(--ink); padding:7px 12px;
+  }
+  .user-chip .av{width:8px; height:8px; border-radius:50%; background:var(--red); flex:none;}
+  .link-btn{
+    font-family:var(--mono); font-size:12px; letter-spacing:.03em; background:none; border:none;
+    border-bottom:1px solid var(--ink); cursor:pointer; padding:2px 0; color:var(--ink);
+  }
+
+  .add-product-bar{display:flex; justify-content:flex-end; margin-bottom:22px;}
+
+  /* modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(20,20,18,.55); z-index:1000;
+    display:none; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:var(--card); border:1.5px solid var(--ink); max-width:460px; width:100%;
+    max-height:88vh; overflow-y:auto; position:relative; padding:36px 32px;
+  }
+  .modal-close{
+    position:absolute; top:14px; right:14px; width:32px; height:32px; border:1px solid var(--ink);
+    background:none; cursor:pointer; font-family:var(--mono); font-size:16px; line-height:1;
+  }
+  .modal h3{font-family:var(--display); font-size:22px; margin-bottom:22px;}
+  .auth-tabs{display:flex; border-bottom:1.5px solid var(--ink); margin-bottom:24px;}
+  .auth-tab{
+    flex:1; text-align:center; padding:10px; font-family:var(--mono); font-size:12px;
+    letter-spacing:.04em; text-transform:uppercase; cursor:pointer; color:var(--ink-soft); background:none; border:none;
+  }
+  .auth-tab.active{color:var(--ink); border-bottom:2px solid var(--red); margin-bottom:-1.5px;}
+  .auth-panel{display:none;}
+  .auth-panel.active{display:block;}
+  .modal .field input, .modal .field select, .modal .field textarea{width:100%;}
+  .modal-error{
+    font-family:var(--mono); font-size:12px; color:var(--red); margin-top:10px; display:none;
+  }
+  .modal-error.show{display:block;}
+  .modal .btn{width:100%; justify-content:center; margin-top:6px;}
+  .file-hint{font-family:var(--mono); font-size:10.5px; color:var(--ink-soft); margin-top:6px;}
+
+  .state-msg{
+    grid-column:1/-1; font-family:var(--mono); font-size:13px; color:var(--ink-soft);
+    text-align:center; padding:48px 20px; border:1.5px dashed var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{transition:none; opacity:1; transform:none;}
+    .ticket:hover{transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<div class="config-banner" id="configBanner">
+  ⚠ Chưa kết nối backend — điền SUPABASE_URL và SUPABASE_ANON_KEY trong thẻ <code>&lt;script&gt;</code> cuối trang.
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" fill="none" stroke="#181A1C" stroke-width="1.5"/><circle cx="13" cy="13" r="5.2" fill="#DD402A"/></svg>
+      XƯỞNG MỰC
+    </div>
+    <nav class="nav-links">
+      <a href="#work">Dự án</a>
+      <a href="#services">Dịch vụ</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+    <div class="auth-area" id="authArea">
+      <button class="nav-cta" id="loginBtn" onclick="openAuthModal()">Đăng nhập</button>
+    </div>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display='flex';document.querySelector('.nav-links').style.cssText='display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:var(--paper);padding:20px 28px;border-bottom:1px solid var(--line);'; this.style.display='none';">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-inner crop reveal">
+      <div class="crop-mark cm-tl"></div><div class="crop-mark cm-tr"></div>
+      <div class="crop-mark cm-bl"></div><div class="crop-mark cm-br"></div>
+      <div class="eyebrow"><span class="dot"></span>Studio thiết kế đồ họa &amp; thương hiệu — Since 2019</div>
+      <h1>BẢN SẮC <span class="accent">IN ĐẬM</span><br>TỪ NÉT ĐẦU TIÊN.</h1>
+      <p class="hero-sub">Xưởng Mực xây dựng bộ nhận diện thương hiệu, logo, bao bì và ấn phẩm cho những thương hiệu muốn được nhớ tới — không chỉ được nhìn thấy. Mỗi dự án là một "job ticket" riêng, từ ý tưởng đến bản in cuối cùng.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">Xem dự án ↓</a>
+        <a href="#contact" class="btn btn-ghost">Bắt đầu dự án →</a>
+      </div>
+      <div class="swatch-strip">
+        <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="name">WARM RED</div><div class="code">PMS 179 C</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--blue)"></div><div class="name">DENIM INK</div><div class="code">PMS 534 C</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--yellow)"></div><div class="name">SUN OCHRE</div><div class="code">PMS 1235 C</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="name">FULL INK</div><div class="code">PMS BLACK 6 C</div></div>
+        <div class="swatch"><div class="chip" style="background:var(--card); border:1px solid var(--line)"></div><div class="name">PAPER</div><div class="code">UNCOATED</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Dự án đã thực hiện</div>
+        <h2>Chọn lọc từ xưởng.</h2>
+      </div>
+      <p>Sáu dự án tiêu biểu, từ bộ nhận diện đầy đủ đến logo độc lập. Nhấn vào một mã màu để lọc theo hạng mục.</p>
+    </div>
+
+    <div class="add-product-bar reveal">
+      <button class="btn btn-primary" id="openAddBtn" onclick="openAddModal()">+ Đăng sản phẩm</button>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all"><span class="sw" style="background:var(--ink)"></span>Tất cả</button>
+      <button class="filter-btn" data-filter="identity"><span class="sw" style="background:var(--red)"></span>Bộ nhận diện</button>
+      <button class="filter-btn" data-filter="logo"><span class="sw" style="background:var(--blue)"></span>Logo</button>
+      <button class="filter-btn" data-filter="packaging"><span class="sw" style="background:var(--yellow)"></span>Bao bì</button>
+      <button class="filter-btn" data-filter="print"><span class="sw" style="background:#6b6459"></span>Ấn phẩm</button>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+      <div class="state-msg">Đang tải sản phẩm…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal-overlay" id="authOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authOverlay')">✕</button>
+    <h3>Tài khoản</h3>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Đăng nhập</button>
+      <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Đăng ký</button>
+    </div>
+
+    <div class="auth-panel active" id="panelLogin">
+      <form onsubmit="return handleLogin(event)">
+        <div class="field"><label for="loginEmail">Email</label><input type="email" id="loginEmail" required></div>
+        <div class="field"><label for="loginPass">Mật khẩu</label><input type="password" id="loginPass" required></div>
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+        <div class="modal-error" id="loginError"></div>
+      </form>
+    </div>
+
+    <div class="auth-panel" id="panelSignup">
+      <form onsubmit="return handleSignup(event)">
+        <div class="field"><label for="signupName">Tên hiển thị</label><input type="text" id="signupName" required></div>
+        <div class="field"><label for="signupEmail">Email</label><input type="email" id="signupEmail" required></div>
+        <div class="field"><label for="signupPass">Mật khẩu (tối thiểu 6 ký tự)</label><input type="password" id="signupPass" minlength="6" required></div>
+        <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+        <div class="modal-error" id="signupError"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADD PRODUCT MODAL ===== -->
+<div class="modal-overlay" id="addOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addOverlay')">✕</button>
+    <h3>Đăng sản phẩm mới</h3>
+    <form onsubmit="return handleAddProduct(event)">
+      <div class="field"><label for="pName">Tên dự án / khách hàng</label><input type="text" id="pName" required></div>
+      <div class="field"><label for="pDesc">Mô tả ngắn</label><textarea id="pDesc"></textarea></div>
+      <div class="row2">
+        <div class="field">
+          <label for="pCat">Hạng mục</label>
+          <select id="pCat">
+            <option value="identity">Bộ nhận diện</option>
+            <option value="logo">Logo</option>
+            <option value="packaging">Bao bì</option>
+            <option value="print">Ấn phẩm</option>
+          </select>
+        </div>
+        <div class="field"><label for="pYear">Năm</label><input type="number" id="pYear" value="2026"></div>
+      </div>
+      <div class="field">
+        <label for="pImage">Ảnh sản phẩm</label>
+        <input type="file" id="pImage" accept="image/*">
+        <div class="file-hint">Ảnh sẽ được nén tự động trước khi tải lên.</div>
+      </div>
+      <button type="submit" class="btn btn-primary" id="addSubmitBtn">Đăng lên</button>
+      <div class="modal-error" id="addError"></div>
+    </form>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Dịch vụ</div>
+        <h2>Đặt một hạng mục, hoặc cả xưởng.</h2>
+      </div>
+      <p>Chọn dịch vụ phù hợp — nút bên phải sẽ đưa bạn thẳng tới form liên hệ với hạng mục đã chọn sẵn.</p>
+    </div>
+
+    <div class="services reveal">
+      <div class="service-row">
+        <div class="service-num">01</div>
+        <div class="service-name">Bộ nhận diện thương hiệu</div>
+        <div class="service-desc">Logo, bảng màu, typography, quy chuẩn sử dụng và bộ ấn phẩm nền tảng.
+          <span class="service-price">Từ 18.000.000đ · 3–4 tuần</span>
+        </div>
+        <button class="btn btn-ghost" data-service="Bộ nhận diện thương hiệu">Đặt dịch vụ này</button>
+      </div>
+      <div class="service-row">
+        <div class="service-num">02</div>
+        <div class="service-name">Thiết kế logo</div>
+        <div class="service-desc">Logomark độc lập cho thương hiệu mới hoặc làm mới thương hiệu cũ.
+          <span class="service-price">Từ 6.000.000đ · 1–2 tuần</span>
+        </div>
+        <button class="btn btn-ghost" data-service="Thiết kế logo">Đặt dịch vụ này</button>
+      </div>
+      <div class="service-row">
+        <div class="service-num">03</div>
+        <div class="service-name">Bao bì sản phẩm</div>
+        <div class="service-desc">Thiết kế bao bì, tem nhãn, hộp — sẵn sàng file in cho nhà in.
+          <span class="service-price">Từ 9.000.000đ · 2–3 tuần</span>
+        </div>
+        <button class="btn btn-ghost" data-service="Bao bì sản phẩm">Đặt dịch vụ này</button>
+      </div>
+      <div class="service-row">
+        <div class="service-num">04</div>
+        <div class="service-name">Ấn phẩm truyền thông</div>
+        <div class="service-desc">Poster, brochure, ấn phẩm sự kiện và bộ tài liệu marketing.
+          <span class="service-price">Từ 4.000.000đ · 1 tuần</span>
+        </div>
+        <button class="btn btn-ghost" data-service="Ấn phẩm truyền thông">Đặt dịch vụ này</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Liên hệ</div>
+        <h2>Kể cho chúng tôi về dự án của bạn.</h2>
+      </div>
+    </div>
+
+    <div class="contact-wrap reveal">
+      <div class="contact-info">
+        <h2>Xưởng Mực</h2>
+        <p>Chúng tôi thường phản hồi trong vòng 1–2 ngày làm việc. Điền form bên cạnh, càng chi tiết càng giúp chúng tôi báo giá chính xác hơn.</p>
+        <div class="info-line"><span>Email</span><span>hello@xuongmuc.studio</span></div>
+        <div class="info-line"><span>Điện thoại</span><span>090 123 4567</span></div>
+        <div class="info-line"><span>Địa chỉ</span><span>Quận 3, TP. Hồ Chí Minh</span></div>
+        <div class="info-line"><span>Giờ làm</span><span>Th2–Th6, 9:00–18:00</span></div>
+        <div class="socials">
+          <a href="#">Behance</a><a href="#">Instagram</a><a href="#">Facebook</a>
+        </div>
+      </div>
+
+      <form id="contactForm">
+        <div class="row2">
+          <div class="field">
+            <label for="fname">Họ và tên</label>
+            <input type="text" id="fname" required>
+          </div>
+          <div class="field">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fservice">Hạng mục quan tâm</label>
+            <select id="fservice">
+              <option>Bộ nhận diện thương hiệu</option>
+              <option>Thiết kế logo</option>
+              <option>Bao bì sản phẩm</option>
+              <option>Ấn phẩm truyền thông</option>
+              <option>Chưa chắc — tư vấn giúp tôi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fbudget">Ngân sách dự kiến</label>
+            <select id="fbudget">
+              <option>Dưới 10 triệu</option>
+              <option>10 – 20 triệu</option>
+              <option>20 – 50 triệu</option>
+              <option>Trên 50 triệu</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fmsg">Mô tả dự án</label>
+          <textarea id="fmsg" placeholder="Thương hiệu của bạn làm gì, và bạn cần gì ở chúng tôi?"></textarea>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Gửi yêu cầu →</button>
+          <span class="form-note">Không spam. Chỉ dùng để phản hồi dự án.</span>
+        </div>
+        <div class="confirm" id="confirmBox">
+          ✓ ĐÃ NHẬN — Job ticket #<span id="ticketNo"></span> đã được tạo. Chúng tôi sẽ liên hệ qua email bạn cung cấp trong 1–2 ngày làm việc.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="logo">XƯỞNG MỰC © 2026</div>
+    <div class="foot-links">
+      <a href="#work">Dự án</a>
+      <a href="#services">Dịch vụ</a>
+      <a href="#contact">Liên hệ</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  // ============================================================
+  // 1) CẤU HÌNH — dán URL và anon key từ Supabase project của bạn
+  //    Settings > API trong Supabase Dashboard
+  // ============================================================
+  const SUPABASE_URL = 'https://shwgelkiqbubxvjzycro.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNod2dlbGtpcWJ1Ynh2anp5Y3JvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzOTM4NjMsImV4cCI6MjA5OTk2OTg2M30.hRQKKTOg1PoRJ5hW8OaEmAxMFibv8qCJhjtqHk3OeuA';
+
+  const isConfigured = SUPABASE_URL !== 'YOUR_SUPABASE_URL' && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
+  if(!isConfigured){ document.getElementById('configBanner').classList.add('show'); }
+
+  const sb = isConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  let currentUser = null;
+  let currentFilter = 'all';
+  let allProducts = [];
+
+  const CAT_LABELS = {identity:'Bộ nhận diện', logo:'Logo', packaging:'Bao bì', print:'Ấn phẩm'};
+  const CAT_COLORS = {identity:'var(--red)', logo:'var(--blue)', packaging:'var(--yellow)', print:'#6b6459'};
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str ?? '';
+    return d.innerHTML;
+  }
+
+  // ---------- scroll reveal ----------
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---------- filters ----------
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      renderProducts();
+    });
+  });
+
+  // ---------- book a service -> scroll + preselect ----------
+  document.querySelectorAll('[data-service]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const val = btn.dataset.service;
+      const select = document.getElementById('fservice');
+      [...select.options].forEach(o=>{ if(o.text===val) select.value=val; });
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>document.getElementById('fname').focus(), 500);
+    });
+  });
+
+  // ---------- contact form (unchanged, local confirmation only) ----------
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const ticketNo = Math.floor(1000 + Math.random()*8999);
+    document.getElementById('ticketNo').textContent = ticketNo;
+    document.getElementById('confirmBox').classList.add('show');
+    this.querySelectorAll('input,textarea').forEach(f=>f.value='');
+  });
+
+  // ============================================================
+  // 2) AUTH
+  // ============================================================
+  function openAuthModal(){ document.getElementById('authOverlay').classList.add('show'); }
+  function openAddModal(){
+    if(!currentUser){ openAuthModal(); return; }
+    document.getElementById('addOverlay').classList.add('show');
+  }
+  function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+  function switchAuthTab(which){
+    document.getElementById('tabLogin').classList.toggle('active', which==='login');
+    document.getElementById('tabSignup').classList.toggle('active', which==='signup');
+    document.getElementById('panelLogin').classList.toggle('active', which==='login');
+    document.getElementById('panelSignup').classList.toggle('active', which==='signup');
+  }
+
+  async function handleLogin(e){
+    e.preventDefault();
+    const errEl = document.getElementById('loginError');
+    errEl.classList.remove('show');
+    if(!sb){ errEl.textContent='Chưa cấu hình backend.'; errEl.classList.add('show'); return false; }
+    try{
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('loginEmail').value,
+        password: document.getElementById('loginPass').value
+      });
+      if(error) throw error;
+      closeModal('authOverlay');
+    }catch(err){
+      errEl.textContent = 'Không đăng nhập được: ' + err.message;
+      errEl.classList.add('show');
+    }
+    return false;
+  }
+
+  async function handleSignup(e){
+    e.preventDefault();
+    const errEl = document.getElementById('signupError');
+    errEl.classList.remove('show');
+    if(!sb){ errEl.textContent='Chưa cấu hình backend.'; errEl.classList.add('show'); return false; }
+    try{
+      const { error } = await sb.auth.signUp({
+        email: document.getElementById('signupEmail').value,
+        password: document.getElementById('signupPass').value,
+        options: { data: { full_name: document.getElementById('signupName').value } }
+      });
+      if(error) throw error;
+      errEl.style.color = 'var(--ink-soft)';
+      errEl.textContent = 'Đã tạo tài khoản. Kiểm tra email để xác nhận (nếu bật), sau đó đăng nhập.';
+      errEl.classList.add('show');
+    }catch(err){
+      errEl.style.color = 'var(--red)';
+      errEl.textContent = 'Không đăng ký được: ' + err.message;
+      errEl.classList.add('show');
+    }
+    return false;
+  }
+
+  async function handleLogout(){
+    if(sb) await sb.auth.signOut();
+  }
+
+  function updateAuthUI(){
+    const area = document.getElementById('authArea');
+    if(currentUser){
+      const name = currentUser.user_metadata?.full_name || currentUser.email;
+      area.innerHTML = `
+        <div class="user-chip"><span class="av"></span>${escapeHtml(name)}</div>
+        <button class="link-btn" onclick="handleLogout()">Đăng xuất</button>`;
+    } else {
+      area.innerHTML = `<button class="nav-cta" onclick="openAuthModal()">Đăng nhập</button>`;
+    }
+  }
+
+  // ============================================================
+  // 3) SẢN PHẨM — tải, hiển thị, thêm mới, xóa
+  // ============================================================
+  async function loadProducts(){
+    const grid = document.getElementById('workGrid');
+    if(!sb){
+      grid.innerHTML = '<div class="state-msg">Chưa kết nối backend. Điền SUPABASE_URL / SUPABASE_ANON_KEY để bắt đầu hiển thị sản phẩm thật.</div>';
+      return;
+    }
+    grid.innerHTML = '<div class="state-msg">Đang tải sản phẩm…</div>';
+    try{
+      const { data, error } = await sb.from('products').select('*').order('created_at', { ascending:false });
+      if(error) throw error;
+      allProducts = data || [];
+      renderProducts();
+    }catch(err){
+      grid.innerHTML = '<div class="state-msg">Không tải được sản phẩm: ' + escapeHtml(err.message) + '</div>';
+    }
+  }
+
+  function renderProducts(){
+    const grid = document.getElementById('workGrid');
+    const list = currentFilter==='all' ? allProducts : allProducts.filter(p=>p.category===currentFilter);
+    if(list.length===0){
+      grid.innerHTML = '<div class="state-msg">Chưa có sản phẩm nào trong mục này. Hãy là người đăng đầu tiên!</div>';
+      return;
+    }
+    grid.innerHTML = list.map(ticketHTML).join('');
+  }
+
+  function ticketHTML(p){
+    const canDelete = currentUser && currentUser.id === p.author_id;
+    const img = p.image_url
+      ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" style="width:100%;height:100%;object-fit:cover;">`
+      : `<svg viewBox="0 0 100 100" style="width:40%;height:40%;"><circle cx="50" cy="50" r="30" fill="none" stroke="#b3ad9c" stroke-width="3"/></svg>`;
+    return `
+      <article class="ticket" data-cat="${p.category}">
+        <div class="ticket-mark" style="background:#EFEBDF;">${img}</div>
+        <div class="ticket-body">
+          <span class="ticket-tag" style="background:${CAT_COLORS[p.category]||'var(--ink)'}">${CAT_LABELS[p.category]||p.category}</span>
+          <h3>${escapeHtml(p.name)}</h3>
+          <p class="desc">${escapeHtml(p.description || '')}</p>
+          <div class="spec"><span>${escapeHtml(p.author_name || 'Ẩn danh')}</span><span>${p.year || ''}</span></div>
+          ${canDelete ? `<button type="button" class="btn btn-ghost" style="margin-top:12px;width:100%;justify-content:center;" onclick="deleteProduct('${p.id}')">Xóa</button>` : ''}
+        </div>
+      </article>`;
+  }
+
+  function resizeImage(file, maxSize, quality){
+    return new Promise((resolve, reject)=>{
+      const img = new Image();
+      const reader = new FileReader();
+      reader.onload = () => { img.src = reader.result; };
+      reader.onerror = reject;
+      img.onload = () => {
+        let { width, height } = img;
+        if(width > height && width > maxSize){ height *= maxSize/width; width = maxSize; }
+        else if(height > maxSize){ width *= maxSize/height; height = maxSize; }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Không nén được ảnh')), 'image/jpeg', quality);
+      };
+      img.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleAddProduct(e){
+    e.preventDefault();
+    const errEl = document.getElementById('addError');
+    const submitBtn = document.getElementById('addSubmitBtn');
+    errEl.classList.remove('show');
+    if(!sb || !currentUser){ errEl.textContent='Bạn cần đăng nhập trước.'; errEl.classList.add('show'); return false; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Đang đăng…';
+    try{
+      let imageUrl = '';
+      const file = document.getElementById('pImage').files[0];
+      if(file){
+        const resized = await resizeImage(file, 1000, 0.82);
+        const path = `${currentUser.id}/${Date.now()}.jpg`;
+        const { error: upErr } = await sb.storage.from('product-images').upload(path, resized, { contentType:'image/jpeg' });
+        if(upErr) throw upErr;
+        const { data: pub } = sb.storage.from('product-images').getPublicUrl(path);
+        imageUrl = pub.publicUrl;
+      }
+      const authorName = currentUser.user_metadata?.full_name || currentUser.email;
+      const { error: insErr } = await sb.from('products').insert({
+        name: document.getElementById('pName').value,
+        description: document.getElementById('pDesc').value,
+        category: document.getElementById('pCat').value,
+        year: parseInt(document.getElementById('pYear').value) || new Date().getFullYear(),
+        image_url: imageUrl,
+        author_id: currentUser.id,
+        author_name: authorName
+      });
+      if(insErr) throw insErr;
+
+      closeModal('addOverlay');
+      e.target.reset();
+      loadProducts();
+    }catch(err){
+      errEl.textContent = 'Lỗi: ' + err.message;
+      errEl.classList.add('show');
+    }finally{
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Đăng lên';
+    }
+    return false;
+  }
+
+  async function deleteProduct(id){
+    if(!sb) return;
+    if(!confirm('Xóa sản phẩm này?')) return;
+    try{
+      const { error } = await sb.from('products').delete().eq('id', id);
+      if(error) throw error;
+      loadProducts();
+    }catch(err){
+      alert('Không xóa được: ' + err.message);
+    }
+  }
+
+  // ============================================================
+  // 4) KHỞI ĐỘNG
+  // ============================================================
+  async function init(){
+    if(sb){
+      const { data: { session } } = await sb.auth.getSession();
+      currentUser = session?.user || null;
+      sb.auth.onAuthStateChange((_event, session)=>{
+        currentUser = session?.user || null;
+        updateAuthUI();
+        renderProducts();
+      });
+    }
+    updateAuthUI();
+    loadProducts();
+  }
+  init();
+</script>
+
+</body>
+</html>
